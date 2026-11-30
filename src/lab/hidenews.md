@@ -2,7 +2,7 @@
 date: 2026-11-27
 title: Hide News
 description: "Hide Hacker News stories about AI using an AI"
-url: https://github.com/nw-ooo/hidenews
+url: https://github.com/nobodywho-ooo/hidenews
 image: /assets/images/lab/hidenews.png
 ---
 
