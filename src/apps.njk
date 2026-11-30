@@ -1,109 +1,87 @@
 ---
 layout: base
+blogTheme: true
 title: Apps
+description: Our own apps that run AI entirely on your device, built with NobodyWho.
 tags: page
 order: 3
+apps:
+    - name: NobodyWho Chat
+      platforms: iOS · Android
+      text: Run powerful AI models directly on your phone. Download and use Gemma, LFM, Qwen models and more.
+      image: /assets/images/apps/nobodywho-chat-app.png
+      width: 1600
+      height: 1200
+      announcement: /posts/nobodywho-chat-app/
+      links:
+          - label: App Store
+            icon: apple
+            url: https://apps.apple.com/us/app/nobodywho-chat/id6781001350
+          - label: Google Play
+            icon: android
+            url: https://play.google.com/store/apps/details?id=ai.nobodywho.mobile
+          - label: Source
+            icon: github
+            url: https://github.com/nobodywho-ooo/NobodyWho-Chat
+    - name: NobodyWho Wrist
+      platforms: watchOS
+      text: The world's first app to run AI entirely on the Apple Watch.
+      image: /assets/images/apps/apple-watch.png
+      width: 601
+      height: 973
+      contain: true
+      announcement: /posts/apple-watch-vision-pro-apps/
+      links:
+          - label: App Store
+            icon: apple
+            url: https://apps.apple.com/us/app/nobodywho-wrist/id6762020355?platform=watch
+          - label: Source
+            icon: github
+            url: https://github.com/nobodywho-ooo/NobodyWho-Watch
+    - name: NobodyWho Eyes
+      platforms: visionOS
+      text: Blazing fast local AI on Vision Pro.
+      image: /assets/images/apps/vision-pro.png
+      width: 1929
+      height: 1110
+      announcement: /posts/apple-watch-vision-pro-apps/
+      links:
+          - label: App Store
+            icon: apple
+            url: https://apps.apple.com/us/app/nobodywho-eyes/id6771770762
+          - label: Source
+            icon: github
+            url: https://github.com/nobodywho-ooo/NobodyWho-Vision-Pro
 ---
 
-<div class="px-6 py-24 sm:py-32 lg:px-8">
-    <div class="mx-auto max-w-6xl">
-        <h1 class="max-w-4xl text-left text-4xl text-neutral-900 sm:text-5xl dark:text-white">Our Apps.</h1>
-        <div class="my-20 pb-12">
-            <div class="flex items-center justify-center">
-                <img src="/assets/images/apps/nobodywho-chat-app.png" alt="NobodyWho Chat app" class="rounded-2xl w-full">
-            </div>
-            <div class="text-center pt-8">
-                <h2 class="text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl dark:text-white">NobodyWho Chat</h2>
-                <p class="mx-auto mt-4 max-w-xl text-lg/8 text-neutral-600 dark:text-neutral-300">Run powerful AI models directly on
-                    your phone. Download and use Gemma, LFM, Qwen models and more.</p>
-                <a href="https://apps.apple.com/us/app/nobodywho-chat/id6781001350" target="_blank" rel="noopener noreferrer" class="mt-2 inline-block align-bottom hover:opacity-80">
-                    <img src="/assets/images/badges/apple-app-store.svg" alt="Download on the App Store" class="h-10">
+<div class="blog-main apps">
+  <div class="blog-wrap">
+    <h1 class="blog-title">Apps</h1>
+    <p class="blog-intro">Our own apps, running AI entirely on your device. No account, no cloud, open source.</p>
+    {%- for app in apps %}
+      {%- set headingId = app.name | blogSlug %}
+      <section class="lab-section app" aria-labelledby="{{ headingId }}">
+        <div class="lab-head">
+          <span class="app-platforms">{{ app.platforms }}</span>
+          <h2 class="lab-title" id="{{ headingId }}">{{ app.name }}</h2>
+          <p class="lab-sub">{{ app.text }}</p>
+          <ul class="app-links">
+            {%- for link in app.links %}
+              <li>
+                <a class="lab-experiment-link" href="{{ link.url }}" target="_blank" rel="noopener">
+                  <span class="app-icon" aria-hidden="true">{% svg link.icon, "" %}</span>{{ link.label }}
                 </a>
-                <a href="https://play.google.com/store/apps/details?id=ai.nobodywho.mobile" target="_blank" rel="noopener noreferrer" class="mt-2 ml-3 inline-block align-bottom hover:opacity-80">
-                    <img src="/assets/images/badges/google-play-store.svg" alt="Download on the Google Play" class="h-10">
-                </a>
-                <a
-                    href="https://github.com/nobodywho-ooo/NobodyWho-Chat"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="mt-2 ml-3 inline-flex h-10 items-center gap-2 rounded-sm bg-black px-4 align-bottom text-sm font-medium text-white
-                        hover:opacity-80">
-                    <svg viewbox="0 0 16 16" class="h-5 w-5" fill="currentColor" aria-hidden="true">
-                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
-                            0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58
-                            1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
-                            0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04
-                            2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01
-                            1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path>
-                    </svg>
-                    Repository
-                </a>
-            </div>
+              </li>
+            {%- endfor %}
+          </ul>
+          {%- if app.announcement %}
+            <a class="app-more" href="{{ app.announcement | url }}">Read the announcement</a>
+          {%- endif %}
         </div>
-        <div class="my-20 grid grid-cols-1 gap-10 lg:grid-cols-5 lg:items-center">
-            <div class="flex items-center justify-center rounded-2xl bg-gray-200 aspect-square p-16 lg:col-span-2 dark:bg-neutral-800">
-                <img src="/assets/images/apps/apple-watch.png" alt="NobodyWho Watch" class="max-h-full object-contain">
-            </div>
-            <div class="lg:col-span-3">
-                <h2 class="text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl dark:text-white">NobodyWho Wrist</h2>
-                <p class="mt-4 text-lg/8 text-neutral-600 dark:text-neutral-300">The world's first app to run AI entirely on the Apple
-                    Watch.</p>
-                <a
-                    href="https://apps.apple.com/us/app/nobodywho-wrist/id6762020355?platform=watch"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="mt-2 inline-block align-bottom hover:opacity-80">
-                    <img src="/assets/images/badges/apple-app-store.svg" alt="Download on the App Store" class="h-10">
-                </a>
-                <a
-                    href="https://github.com/nobodywho-ooo/NobodyWho-Watch"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="mt-2 ml-3 inline-flex h-10 items-center gap-2 rounded-md bg-black px-4 align-bottom text-sm font-medium text-white
-                        hover:opacity-80">
-                    <svg viewbox="0 0 16 16" class="h-5 w-5" fill="currentColor" aria-hidden="true">
-                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
-                            0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58
-                            1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
-                            0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04
-                            2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01
-                            1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path>
-                    </svg>
-                    Repository
-                </a>
-            </div>
-        </div>
-        <div class="mt-28 mb-8 grid grid-cols-1 gap-10 lg:my-40 lg:grid-cols-5 lg:items-center">
-            <div class="overflow-hidden rounded-2xl lg:order-2 lg:col-span-3">
-                <img src="/assets/images/apps/vision-pro.png" alt="NobodyWho Eyes" class="w-full">
-            </div>
-            <div class="lg:order-1 lg:col-span-2 lg:text-right">
-                <h2 class="text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl dark:text-white">NobodyWho Eyes</h2>
-                <p class="mt-4 text-lg/8 text-neutral-600 dark:text-neutral-300">Blazing fast local AI on Vision Pro.</p>
-                <a
-                    href="https://apps.apple.com/us/app/nobodywho-eyes/id6771770762"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="mt-2 inline-block align-bottom hover:opacity-80 lg:ml-auto">
-                    <img src="/assets/images/badges/apple-app-store.svg" alt="Download on the App Store" class="h-10">
-                </a>
-                <a
-                    href="https://github.com/nobodywho-ooo/NobodyWho-Vision-Pro"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="mt-2 ml-3 inline-flex h-10 items-center gap-2 rounded-md bg-black px-4 align-bottom text-sm font-medium text-white
-                        hover:opacity-80">
-                    <svg viewbox="0 0 16 16" class="h-5 w-5" fill="currentColor" aria-hidden="true">
-                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
-                            0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58
-                            1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
-                            0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04
-                            2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01
-                            1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path>
-                    </svg>
-                    Repository
-                </a>
-            </div>
-        </div>
-    </div>
+        <figure class="app-media{% if app.contain %} app-media--contain{% endif %}">
+          <img src="{{ app.image | url }}" alt="Screenshots of {{ app.name }}" width="{{ app.width }}" height="{{ app.height }}"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+        </figure>
+      </section>
+    {%- endfor %}
+  </div>
 </div>
