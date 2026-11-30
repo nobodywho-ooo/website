@@ -48,6 +48,23 @@ community:
   <div class="blog-wrap">
     <h1 class="blog-title">Lab</h1>
     <p class="blog-intro">Try AI locally in minutes, see our experiments and what others are building.</p>
+    <section class="lab-section" aria-labelledby="apps">
+      <div class="lab-head">
+        <h2 class="lab-title" id="apps">Our apps</h2>
+        <p class="lab-sub">Free, open-source apps that run AI entirely on your device.</p>
+      </div>
+      <ul class="lab-boxes lab-apps">
+        {%- for app in collections.apps %}
+          <li>
+            <a href="{{ app.url | url }}">
+              <span class="social-icon lab-app-icon" style="--icon:url('/assets/icons/{{ app.data.icon }}.svg')" aria-hidden="true"></span>
+              <b>{{ app.data.label }}</b>
+              <span>{{ app.data.title }}</span>
+            </a>
+          </li>
+        {%- endfor %}
+      </ul>
+    </section>
     <section class="lab-section" aria-labelledby="starters">
       <div class="lab-head">
         <h2 class="lab-title" id="starters">Starter examples</h2>
