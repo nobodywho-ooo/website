@@ -3,21 +3,21 @@ title: "On-Device AI Wrapped 2026"
 date: 2026-12-01
 author: Pierre Bresson
 categories: ["Technical"]
-description: "What a year for local AI! Our recap of 2026's biggest on-device news."
+description: "Here is our recap of 2026's biggest on-device news."
 image: /assets/images/blog/2026/on-device-ai-wrapped-2026/on-device-ai-wrapped-2026.png
 slug: "on-device-ai-wrapped-2026"
 ---
 
 ![On-Device AI Wrapped 2026](/assets/images/blog/2026/on-device-ai-wrapped-2026/on-device-ai-wrapped-2026.png)
 
-2026 is almost over, and a lot happened in local AI this year! We've collected the most important news and model releases and put them in a cute little [website](https://2026.nobodywho.ai/).
+2026 is almost over, and a lot happened in local AI this year! We've curated the most important news and model releases and showcase them in a cute little [website](https://2026.nobodywho.ai/).
 
-We start with the models built into your phone's operating system: Apple Foundation Models 3 and Gemini Nano 4.
+First we start small, with models that can run on a phone like Qwen3.5 or Gemma 4, getting significant performances improvements compared to previous generation and impressive agentic capabilites for the size. Most of them are below 10 billions parameters, but this year we also got models around 30 billions parameters capable of running in a smartphones thanks to heavy quantization, while keeping most the full model's scores.
 
-Then comes the race for smaller and smarter models that fit in your pocket. This year was incredible, with models like Gemma 4 bringing multimodality and agentic workflows to phones.
+Moving up to laptops and workstation computers, models running on them also got a big spike in performances this year. Qwen led for most of the year, but from September new open models started beating it, turning a normal laptop into a real local coding and agent machine.
 
-After that, we look at bigger models that run on a laptop. Qwen led for most of the year, but from September new open models started beating it, turning a laptop into a real local coding and agent machine.
+Finally, we look into inference engines, a few bonus tracks, and our little bet for 2027.
 
-Finally, we dive into inference engine news, a few bonus tracks, and our little bet for 2027.
+We hope you like our recap!
 
-[Check it out ➜](https://2026.nobodywho.ai/)
+[2026.nobodywho.ai](https://2026.nobodywho.ai/)
