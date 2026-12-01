@@ -1,0 +1,24 @@
+---
+layout: base
+---
+{% from "macros/app-links.njk" import appLinks with context %}
+<article class="blog-article lab-experiment app-page">
+    <a class="blog-back" href="/lab/">← Back to lab</a>
+    <span class="app-platforms">{{ platforms }}</span>
+    <h1>{{ title }}</h1>
+    {% if description %}
+        <p class="blog-intro">{{ description }}</p>
+    {% endif %}
+    {{ appLinks(links) }}
+    <div class="app-shots">
+        {%- for shot in screenshots %}
+            <figure class="app-media{% if shot.contain %} app-media--contain{% endif %}">
+                <img src="{{ shot.src | url }}" alt="{{ shot.alt }}" width="{{ shot.width }}" height="{{ shot.height }}"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+            </figure>
+        {%- endfor %}
+    </div>
+    <div class="blog-prose">{{ content | safe }}</div>
+    {% if announcement %}
+        <a class="app-more" href="{{ announcement | url }}">Read the announcement</a>
+    {% endif %}
+</article>

@@ -114,6 +114,11 @@ export default async function(eleventyConfig) {
     return collection.getFilteredByGlob("./src/lab/*.md").sort((a, b) => b.date - a.date);
   });
 
+  // Our own apps: one markdown file per app in src/apps/, each with its own page. Listed on /lab/.
+  eleventyConfig.addCollection("apps", (collection) => {
+    return collection.getFilteredByGlob("./src/apps/*.md").sort((a, b) => a.data.order - b.data.order);
+  });
+
   // Every published post (drafts excluded) regardless of `hideInBlog`. Used by the JSON API (/api/posts.json) 
   eleventyConfig.addCollection("allPosts", (collection) => {
     return collection.getFilteredByGlob("./src/posts/*.md").filter((post) => !post.data.draft);

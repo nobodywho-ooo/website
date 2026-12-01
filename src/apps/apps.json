@@ -1,0 +1,5 @@
+{
+  "layout": "app",
+  "blogTheme": true,
+  "permalink": "apps/{{ page.fileSlug }}/"
+}

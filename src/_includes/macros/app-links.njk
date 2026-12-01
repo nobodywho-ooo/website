@@ -1,0 +1,12 @@
+{# Store / source buttons for one of our apps (see src/apps/*.md). #}
+{% macro appLinks(links) %}
+<ul class="app-links">
+  {%- for link in links %}
+    <li>
+      <a class="lab-experiment-link" href="{{ link.url }}" target="_blank" rel="noopener">
+        <span class="app-icon" aria-hidden="true">{% svg link.icon, "" %}</span>{{ link.label }}
+      </a>
+    </li>
+  {%- endfor %}
+</ul>
+{% endmacro %}

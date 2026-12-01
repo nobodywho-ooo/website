@@ -177,3 +177,29 @@ body.blog-theme.blog-menu-open { overflow:hidden; }
 .lab-boxes .lab-icon title { display:none; }
 .lab-boxes .lab-icon path { transition:fill .2s ease; }
 .lab-boxes a:hover .lab-icon path,.lab-boxes a:focus-visible .lab-icon path { fill:currentColor; }
+/* Apps */
+.apps .app .lab-head { display:flex; flex-direction:column; align-items:flex-start; }
+.app-platforms { display:block; margin-bottom:14px; font:12px 'IBM Plex Mono',monospace; color:var(--blog-muted); letter-spacing:.04em; text-transform:uppercase; }
+.app-links { list-style:none; margin:28px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:10px; }
+.app-links .lab-experiment-link { padding:12px 18px; font-size:14px; }
+.app-icon { display:inline-flex; width:17px; height:17px; margin-right:10px; }
+.app-icon svg { width:100%; height:100%; }
+.app-icon title { display:none; }
+.app-more { margin-top:20px; color:var(--blog-amber)!important; font:13px 'IBM Plex Mono',monospace; text-decoration:none; text-underline-offset:4px; }
+.app-more::after { content:" \203A"; }
+.app-more:hover { text-decoration:underline; }
+.app-media { margin:0; border:1px solid var(--blog-rule); background:var(--blog-panel); overflow:hidden; }
+.app-media img { display:block; width:100%; height:auto; }
+.app-media--contain { display:flex; align-items:center; justify-content:center; aspect-ratio:4/3; padding:clamp(20px,4vw,48px); }
+.app-media--contain img { width:auto; height:100%; max-width:100%; object-fit:contain; }
+.lab-apps { grid-template-columns:repeat(3,1fr); }
+.lab-boxes .lab-app-icon { width:40px; height:40px; margin-bottom:14px; }
+.app-page .app-platforms { margin-bottom:18px; }
+.app-page .app-links { margin-top:32px; }
+.app-shots { display:grid; gap:20px; margin-top:40px; }
+.app-page .app-more { display:inline-block; margin-top:40px; }
+@media(max-width:760px) {
+ .lab-apps { grid-template-columns:1fr; }
+}
+.lab-apps a { padding:20px 18px; }
+.lab-apps b { font-size:clamp(16px,1.3vw,19px); white-space:nowrap; }
