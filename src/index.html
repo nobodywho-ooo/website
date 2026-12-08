@@ -5,10 +5,21 @@
 <meta name="theme-color" content="#2a0709">
 <link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
-<title>NobodyWho | On-device and on-premises AI</title>
+<title>Nobodywho | On-device and on-premises AI</title>
 <link rel="canonical" href="https://www.nobodywho.ai/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://www.nobodywho.ai/#organization","name":"NobodyWho","url":"https://www.nobodywho.ai/","logo":{"@type":"ImageObject","url":"https://www.nobodywho.ai/assets/favicon/android-chrome-512x512.png"},"sameAs":["https://github.com/nobodywho-ooo/nobodywho","https://x.com/nobodywho_ai","https://bsky.app/profile/nobodywhooo.bsky.social","https://www.linkedin.com/company/nobodywho/","https://huggingface.co/NobodyWho"]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.nobodywho.ai/#website","name":"NobodyWho","url":"https://www.nobodywho.ai/","publisher":{"@id":"https://www.nobodywho.ai/#organization"}}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nobodywho | On-device and on-premises AI">
+<meta property="og:description" content="Nobodywho runs AI on devices and servers. Open-source SDKs for Rust, Python, Kotlin, Swift, Flutter, React Native and Godot.">
+<meta property="og:url" content="https://www.nobodywho.ai/">
+<meta property="og:image" content="https://www.nobodywho.ai/assets/favicon/android-chrome-512x512.png">
+<meta property="og:site_name" content="Nobodywho">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nobodywho | On-device and on-premises AI">
+<meta name="twitter:description" content="Nobodywho runs AI on devices and servers. Open-source SDKs for Rust, Python, Kotlin, Swift, Flutter, React Native and Godot.">
+<meta name="twitter:image" content="https://www.nobodywho.ai/assets/favicon/android-chrome-512x512.png">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://www.nobodywho.ai/#organization","name":"Nobodywho","url":"https://www.nobodywho.ai/","logo":{"@type":"ImageObject","url":"https://www.nobodywho.ai/assets/favicon/android-chrome-512x512.png"},"sameAs":["https://github.com/nobodywho-ooo/nobodywho","https://x.com/nobodywho_ai","https://bsky.app/profile/nobodywhooo.bsky.social","https://www.linkedin.com/company/nobodywho/","https://huggingface.co/NobodyWho"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.nobodywho.ai/#website","name":"Nobodywho","url":"https://www.nobodywho.ai/","publisher":{"@id":"https://www.nobodywho.ai/#organization"}}</script>
 <link rel="preload" href="/assets/fonts/InterTight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/brand-fonts.css">
 <style>
@@ -476,8 +487,29 @@
   .t-amber .plan .btn.ghost { background: transparent; color: #2a0709; }
   .t-amber .plan .btn.ghost:hover, .t-amber .plan .btn.ghost:focus-visible { background: #2a0709; color: #f4ede6; }
   @media (max-width: 760px) { .pricing { grid-template-columns: 1fr; } }
+
+  /* ---------- accessibility helpers ---------- */
+  .skip-link { position: absolute; left: 16px; top: -100px; z-index: 100; padding: 12px 16px;
+    background: var(--ink); color: var(--ground-deep); font-weight: 600; text-decoration: none; }
+  .skip-link:focus { top: 16px; }
+  .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .tagline h1 { margin: 0; font: inherit; letter-spacing: inherit; color: inherit; }
+  .rotor-toggle { position: absolute; right: 0; bottom: 0.2em; display: grid; place-items: center;
+    width: 40px; height: 40px; padding: 0; color: var(--ink); background: transparent;
+    border: 1px solid rgba(244,237,230,0.6); border-radius: 50%; cursor: pointer; }
+  .rotor-toggle svg { fill: currentColor; }
+  .rotor-toggle .i-play, .rotor-toggle[aria-pressed="true"] .i-pause { display: none; }
+  .rotor-toggle[aria-pressed="true"] .i-play { display: block; }
+  .rotor-toggle:hover, .rotor-toggle:focus-visible { background: var(--ink); color: var(--ground-deep); }
+  @media (max-width: 960px) {
+    .rotor-toggle { position: fixed; left: 16px; right: auto; bottom: auto;
+      top: calc(51svh + clamp(84px, 22vw, 120px) + 34px + 44px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .rotor-toggle { display: none; } }
 </style>
 </head><body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
 <span id="top"></span>
 <div id="stage" aria-hidden="true"><canvas id="c"></canvas></div>
@@ -502,18 +534,22 @@
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
   </div>
 </header>
-<h1 class="tagline" id="tagline">
-  <span class="fixed">Local AI</span>
-  <span class="rotor" id="rotor" aria-live="polite">
+<div class="tagline" id="tagline">
+  <h1 class="fixed">Local AI<span class="visually-hidden">: no token costs, data kept private, runs offline, built in the EU</span></h1>
+  <span class="rotor" id="rotor" aria-hidden="true">
     <span class="is-in">No token costs</span>
     <span>Data kept private</span>
     <span>Runs offline</span>
     <span>Built in EU</span>
   </span>
-</h1>
+<button type="button" class="rotor-toggle" id="rotor-toggle" aria-pressed="false" aria-label="Pause animation">
+    <svg class="i-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>
+    <svg class="i-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 2l10 6-10 6z"/></svg>
+  </button>
+</div>
 <div class="hero-details"><p>Run models on your own hardware.</p></div>
 
-<main class="page">
+<main class="page" id="main-content" tabindex="-1">
   <div class="hero-space" aria-hidden="true"></div>
 
   <div class="lower" id="lower">
@@ -522,7 +558,7 @@
       <p class="eyebrow">Nobodywho</p>
       <h2 class="statement">Managed local AI for enterprise</h2>
       <div class="cols">
-        <p class="push">The Nobodywho inference engine runs AI directly on device and servers. Our Governance &amp; Control layer helps keep it fast, accurate and up to date, with set up and support with daily operations.</p>
+        <p class="push">The Nobodywho inference engine runs AI directly on device and servers. Our Governance &amp; Control layer helps keep it fast, accurate and up to date, with set-up and support for daily operations.</p>
       </div>
     </section>
 
@@ -559,7 +595,7 @@
 
   <section class="sec t-paper" id="product">
     <p class="eyebrow">Product · Deployment model</p>
-    <h2 class="sub-title">Two deployment models to match client set ups</h2>
+    <h2 class="sub-title">Two deployment models</h2>
     <table class="deploy">
       <thead>
         <tr><td></td><th scope="col"><span class="product-icon icon-device" aria-hidden="true"></span>On-device</th><th scope="col"><span class="product-icon icon-server" aria-hidden="true"></span>On-premises</th></tr>
@@ -636,7 +672,7 @@
     </div>
     <div class="cta-row about-actions">
       <a class="btn" href="https://calendar.app.google/bxgznosFuqNbZQZL6" target="_blank" rel="noopener"><span class="social-icon icon-calendar-event" aria-hidden="true"></span>Book a meeting</a>
-      <a class="btn ghost" href="mailto:info@nobodywho.ooo"><span class="social-icon icon-mail" aria-hidden="true"></span>Email us</a>
+      <a class="btn ghost" href="mailto:info@nobodywho.ai"><span class="social-icon icon-mail" aria-hidden="true"></span>Email us</a>
       <a class="btn ghost" href="https://www.linkedin.com/company/nobodywho/" target="_blank" rel="noopener"><span class="social-icon icon-linkedin" aria-hidden="true"></span>LinkedIn</a>
       <a class="btn ghost" href="https://github.com/nobodywho-ooo/nobodywho" target="_blank" rel="noopener"><span class="social-icon icon-github" aria-hidden="true"></span>GitHub</a>
     </div>
@@ -728,9 +764,15 @@
     if (lines.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // Keep the first line visible longer while the visitor orients.
     const SWAP = 1100, DWELL = 2800, FIRST = 4200;
-    let i = 0;
+    let i = 0, paused = false;
+    const toggle = document.getElementById('rotor-toggle');
+    if (toggle) toggle.addEventListener('click', () => {
+      paused = !paused;
+      toggle.setAttribute('aria-pressed', String(paused));
+      toggle.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+    });
     function next() {
-      if (document.hidden) { setTimeout(next, 600); return; } // don't churn in a background tab
+      if (document.hidden || paused) { setTimeout(next, 600); return; } // don't churn in a background tab
       const cur = lines[i], nxt = lines[(i + 1) % lines.length];
       cur.classList.remove('is-in'); cur.classList.add('is-out');
       nxt.classList.remove('is-out'); nxt.classList.add('is-in');
