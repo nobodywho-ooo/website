@@ -6,8 +6,8 @@ url: https://github.com/nobodywho-ooo/the-million-climb
 image: /assets/images/lab/the-million-climb.png
 ---
 
-A general-knowledge quiz game inspired by Who Wants to Be a Millionaire. 
+A general-knowledge quiz game inspired by Who Wants to Be a Millionaire.
 
-15 questions climbing a money ladder up to 1.000.000 $, with safe havens at levels 5 and 10, one 50:50 and an Ask-the-Audience help, and an AI friend helping with each question.
+Climb a 15-question money ladder up to 1.000.000 $, with safe havens at levels 5 and 10. You get one 50:50 and one Ask-the-Audience help, plus an AI friend who gives you a hint on every question.
 
-You can play it easily on macOS by downloading this [zip](https://github.com/nobodywho-ooo/The-Million-Climb/releases/download/v1.0.2/The.Million.Climb.zip), and dragging the game file into your Applications folder.
+On macOS, download the [zip](https://github.com/nobodywho-ooo/The-Million-Climb/releases/download/v1.0.2/The.Million.Climb.zip), unzip it and drag the game into your Applications folder.

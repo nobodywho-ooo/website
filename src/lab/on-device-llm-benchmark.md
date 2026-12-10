@@ -6,16 +6,16 @@ url: https://github.com/nobodywho-ooo/on-device-llm-benchmark
 image: /assets/images/lab/on-device-llm-benchmark-1.png
 ---
 
-A Flutter app for testing LLMs on macOS, Windows and Linux.
+A Flutter app for benchmarking LLMs on macOS, Windows and Linux.
 
 ![On Device LLM Benchmark](/assets/images/lab/on-device-llm-benchmark-2.png)
 
-You can run several kinds of evaluations:
-- **Performance**: for getting tok/s, TTFT and other metrics
-- **General knowledge**: model alone vs. with web search (serper API key needed)
-- **Hallucination test**: questions the model cannot know, where it should say "I don't know"
-- **Agentic test**: whether the model can perform tool calling in the right sequence, without calling unnecessary tools
+You can run four kinds of evaluations:
+- **Performance**: measures tokens per second, time to first token (TTFT) and other metrics
+- **General knowledge**: compares the model on its own with the model using web search (requires a Serper API key)
+- **Hallucination**: asks questions the model can't know the answer to, where it should reply "I don't know"
+- **Agentic**: checks that the model calls tools in the right order, without calling unnecessary ones
 
-Running General knowledge, Hallucination and Agentic tests gives an Intelligence Score, which you can see below.
+Together, the general knowledge, hallucination and agentic tests produce an general Intelligence Score.
 
-In order to keep the eval "relatively" short and simulate a real use case, some models had to be run without reasoning (e.g. Qwen3.5 and Nanbeige) with a timeout.
+NB: To keep evaluations reasonably short and close to real-world use, some models (e.g. Qwen3.5 and Nanbeige) were run with reasoning disabled and a timeout.
