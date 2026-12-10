@@ -3,7 +3,7 @@ date: 2026-12-09
 title: The Million Climb
 description: A quiz game with 2 small language models helping you... or not!
 url: https://github.com/nobodywho-ooo/the-million-climb
-image: /assets/images/lab/the-million-climb.png
+image: /assets/images/lab/the-million-climb-preview.png
 ---
 
 A general-knowledge quiz game inspired by Who Wants to Be a Millionaire.
