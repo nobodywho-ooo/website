@@ -1,0 +1,77 @@
+---
+layout: base
+---
+{#- Product page for one of our apps, with a hero, feature rows and a closing call to action.
+    Any visual without a `src` renders as a labelled placeholder. -#}
+{% from "macros/app-links.njk" import appLinks with context %}
+{% macro visual(item, phone, priority) %}
+  {%- if item.src %}
+    <figure class="app-media{% if item.contain %} app-media--contain{% endif %}">
+      <img src="{{ item.src | url }}" alt="{{ item.alt }}" width="{{ item.width }}" height="{{ item.height }}"{% if priority %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+    </figure>
+  {%- else %}
+    <div class="app-placeholder{% if phone %} app-placeholder--phone{% endif %}" role="img" aria-label="{{ item.alt }}">
+      <span>{{ item.placeholder or "App visual" }}</span>
+    </div>
+  {%- endif %}
+{% endmacro %}
+<div class="blog-main app-showcase">
+  <div class="blog-wrap">
+    {%- if back %}
+      <a class="blog-back" href="{{ back.url | url }}">← {{ back.label }}</a>
+    {%- endif %}
+    <header class="app-hero">
+      <div class="app-hero-text">
+        <span class="app-platforms">{{ platforms }}</span>
+        <h1 class="blog-title">{{ title }}</h1>
+        {%- if maker %}<p class="app-maker">by {{ maker }}</p>{% endif %}
+        <p class="blog-intro">{{ description }}</p>
+        {%- if tagline %}<p class="app-tagline">{{ tagline }}</p>{% endif %}
+        {{ appLinks(links) }}
+      </div>
+      {%- if hero %}{{ visual(hero, false, true) }}{% endif %}
+    </header>
+
+    {%- for h in highlights %}
+      {%- set hid = h.title | blogSlug %}
+      <section class="app-highlight{% if loop.index is even %} app-highlight--flip{% endif %}" aria-labelledby="{{ hid }}">
+        <div class="app-highlight-text">
+          {%- if h.kicker %}<span class="app-platforms">{{ h.kicker }}</span>{% endif %}
+          <h2 class="lab-title" id="{{ hid }}">{{ h.title }}</h2>
+          <p class="lab-sub">{{ h.text }}</p>
+        </div>
+        {{ visual(h, true, false) }}
+      </section>
+    {%- endfor %}
+
+    {%- if features %}
+      <section class="lab-section app-features-section" aria-labelledby="app-features">
+        <div class="lab-head">
+          <h2 class="lab-title" id="app-features">And more</h2>
+        </div>
+        <ul class="app-features">
+          {%- for f in features %}
+            <li>
+              <h3>{{ f.title }}</h3>
+              <p>{{ f.text }}</p>
+            </li>
+          {%- endfor %}
+        </ul>
+      </section>
+    {%- endif %}
+
+    <section class="lab-section app-cta" aria-labelledby="app-get">
+      <div class="lab-head">
+        <h2 class="lab-title" id="app-get">Get {{ title }}</h2>
+        <p class="lab-sub">Free on iPhone, iPad and Android.</p>
+      </div>
+      <div>
+        {{ appLinks(links) }}
+        <div class="blog-prose">{{ content | safe }}</div>
+        {%- if announcement %}
+          <a class="app-more" href="{{ announcement | url }}">Read the announcement</a>
+        {%- endif %}
+      </div>
+    </section>
+  </div>
+</div>
