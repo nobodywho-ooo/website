@@ -2,7 +2,7 @@
   "layout": "article",
   "blogTheme": true,
   "tags": "posts",
-  "permalink": "posts/{{ slug }}/",
+  "permalink": "posts/{{ slug | downcase }}/",
   "draft": false,
   "hideInBlog": false
 }

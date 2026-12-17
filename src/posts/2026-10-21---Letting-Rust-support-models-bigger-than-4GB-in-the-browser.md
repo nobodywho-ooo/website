@@ -4,7 +4,7 @@ date: 2026-10-21
 author: Albert Garde
 categories: ["Technical"]
 description: "wasm32 caps memory at 4 GB, too small for most language models. Here’s how we’re adding a wasm64 Emscripten target to Rust upstream, a big milestone toward running NobodyWho in the browser."
-slug: "letting-rust-support-models-bigger-than-4GB-in-the-browser"
+slug: "letting-rust-support-models-bigger-than-4gb-in-the-browser"
 ---
 
 At NobodyWho we aim to make language models run everywhere. We already have support for mobile and desktop apps, the Godot game engine, and even the Apple Watch. Nowadays though, most of the software people use isn't desktop apps running directly on their architecture of choice, but instead running in a browser on some website. It's therefore a huge hole in our promise that we don't support running language models in the browser. We know that, which is part of why we recently started work on adding WASM support to our library.
