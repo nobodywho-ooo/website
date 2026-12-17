@@ -4,7 +4,7 @@ date: 2026-10-30
 author: Asbjørn Olling
 categories: ["Technical"]
 description: "Now is a good time to start using hard technologies. Embrace them with LLMs."
-slug: "LLMs-are-better-at-harder-things"
+slug: "llms-are-better-at-harder-things"
 ---
 
 LLMs are better at harder things.
