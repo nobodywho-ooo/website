@@ -71,6 +71,9 @@ export default async function(eleventyConfig) {
   eleventyConfig.addShortcode("svg", svg);
   eleventyConfig.addShortcode("button", button);
 
+  let inlinedLogos = 0;
+  eleventyConfig.on("eleventy.before", () => { inlinedLogos = 0; });
+
   // Inline an SVG logo file referenced from data (e.g. "./assets/logos/labs/google.svg").
   // Strips the XML prolog/comments and the root width/height so the wrapper controls sizing.
   eleventyConfig.addFilter("inlineLogo", (logoPath) => {
@@ -81,6 +84,12 @@ export default async function(eleventyConfig) {
       .replace(/<\?xml[\s\S]*?\?>/g, "")
       .replace(/<!--[\s\S]*?-->/g, "")
       .trim();
+    // Several copies of a logo can share a page. Give each copy its own ids, otherwise they all point at the first copy's gradients, which stop rendering when that copy is hidden.
+    const copy = ++inlinedLogos;
+    svg = svg
+      .replace(/\sid="([^"]+)"/g, ` id="$1-${copy}"`)
+      .replace(/url\((["']?)#([^"')]+)\1\)/g, `url(#$2-${copy})`)
+      .replace(/href="#([^"]+)"/g, `href="#$1-${copy}"`);
     return svg.replace(/<svg([^>]*)>/, (match, attrs) => {
       const cleaned = attrs
         .replace(/\s(width|height)="[^"]*"/g, "")

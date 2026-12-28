@@ -1,0 +1,26 @@
+{
+  "name": "LFM3",
+  "pipeline": "textGeneration",
+  "languages": ["English", "Arabic", "Chinese", "French", "German", "Italian", "Japanese", "Korean", "Portuguese", "Spanish", "Vietnamese", "Thai", "Indonesian", "Hindi", "Russian", "Polish"],
+  "logo": "./assets/logos/models/liquid.svg",
+  "models": [
+    {
+      "variant": "1.7B",
+      "parameterCountBillions": 1.7,
+      "idealDeviceDeployment": "smartphone",
+      "sizeGB": "1.05",
+      "releaseDate": "2026-10-27",
+      "thinking": true,
+      "huggingface": {
+        "pageUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF"
+      },
+      "downloadLinks": [
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-QAD-Q4_0.gguf",
+          "huggingfacePath": "hf:LiquidAI/LFM3-1.7B-GGUF/LFM3-1.7B-QAD-Q4_0.gguf",
+          "type": "model"
+        }
+      ]
+    }
+  ]
+}
