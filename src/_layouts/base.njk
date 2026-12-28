@@ -15,6 +15,10 @@
         <script defer src="{{ '/assets/js/webmcp.js' | url }}"></script>
         {% else %}
         <script defer src="{{ '/assets/js/github-stars.js' | url }}"></script>
+        {% if interactive %}
+        <script defer src="/js/alpine.js?v=3.15.8"></script>
+        <script defer src="{{ '/assets/js/webmcp.js' | url }}"></script>
+        {% endif %}
         <script>
             (() => {
                 const button = document.getElementById('blog-burger');

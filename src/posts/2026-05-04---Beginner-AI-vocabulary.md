@@ -17,6 +17,8 @@ Terms like *tokens*, *inference*, and *quantization* get tossed around in articl
 
 This guide helps you to navigate in the AI jungle, it covers the core AI vocabulary you'll encounter and defines it simply. Whether you're building something, exploring the field, or just trying to follow the conversation, these are the terms worth knowing.
 
+For terms about running AI locally and privately, such as data residency, GGUF and local RAG, see our [AI glossary](/glossary/).
+
 ---
 
 ## 1. The AI Stack
