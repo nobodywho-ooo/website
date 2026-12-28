@@ -1,0 +1,76 @@
+---
+layout: base
+blogTheme: true
+title: AI Glossary
+description: Plain-language definitions of local, private and on-device AI terms, from edge AI and data residency to GGUF, quantization and RAG.
+date: 2026-12-28
+permalink: /glossary/
+tags: pageHiddenInMenu
+---
+{%- set pageUrl = site.url ~ page.url %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  "@id": {{ (pageUrl ~ "#glossary") | jsonLd | safe }},
+  "name": {{ title | jsonLd | safe }},
+  "description": {{ description | jsonLd | safe }},
+  "url": {{ pageUrl | jsonLd | safe }},
+  "publisher": { "@id": {{ (site.url ~ "/#organization") | jsonLd | safe }} },
+  "hasDefinedTerm": [
+    {%- for group in glossary %}{% set lastGroup = loop.last %}{% for t in group.terms %}
+    {
+      "@type": "DefinedTerm",
+      "@id": {{ (pageUrl ~ "#" ~ t.id) | jsonLd | safe }},
+      "name": {{ t.term | jsonLd | safe }},{% if t.also %}
+      "alternateName": {{ t.also | jsonLd | safe }},{% endif %}
+      "description": {{ t.definition | jsonLd | safe }},
+      "url": {{ (pageUrl ~ "#" ~ t.id) | jsonLd | safe }},
+      "inDefinedTermSet": { "@id": {{ (pageUrl ~ "#glossary") | jsonLd | safe }} }
+    }{% if not (lastGroup and loop.last) %},{% endif %}
+    {%- endfor %}{% endfor %}
+  ]
+}
+</script>
+
+<div class="blog-main glossary">
+  <div class="blog-wrap">
+    <h1 class="blog-title">AI glossary</h1>
+    <p class="blog-intro">Local, private and on-device AI, explained in plain language. New to AI? Start with our <a href="/posts/beginners-guide-to-ai-terms/">beginner's guide</a>.</p>
+    <nav class="glossary-index" aria-label="Glossary terms">
+      {%- for group in glossary %}
+      <div>
+        <h2><a href="#{{ group.id }}">{{ group.title }}</a></h2>
+        <ul>
+          {%- for t in group.terms %}
+          <li><a href="#{{ t.id }}">{{ t.term }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </nav>
+    {%- for group in glossary %}
+    <section class="lab-section" aria-labelledby="{{ group.id }}">
+      <div class="lab-head">
+        <h2 class="lab-title" id="{{ group.id }}">{{ group.title }}</h2>
+        <p class="lab-sub">{{ group.intro }}</p>
+      </div>
+      <div class="glossary-terms">
+        {%- for t in group.terms %}
+        <article class="glossary-term" id="{{ t.id }}">
+          <h3><a href="#{{ t.id }}">{{ t.term }}</a></h3>
+          {%- if t.also %}
+          <p class="glossary-also">Also: {{ t.also | join(", ") }}</p>
+          {%- endif %}
+          <p>{{ t.definition }}</p>
+          <p class="glossary-nw"><b>NobodyWho:</b> {{ t.nobodywho }}</p>
+          {%- if t.link %}
+          <a class="app-more" href="{{ t.link.url }}">{{ t.link.label }}</a>
+          {%- endif %}
+        </article>
+        {%- endfor %}
+      </div>
+    </section>
+    {%- endfor %}
+  </div>
+</div>
